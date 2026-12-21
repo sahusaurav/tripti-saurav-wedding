@@ -15,6 +15,8 @@ window.WEDDING_CONFIG = {
 
   /** Visible copy and accessible labels, grouped by page section. */
   copy: {
+    pageTitle: 'Tripti & Saurav | Wedding Invitation',
+    language: { next: 'हिन्दी' },
     /** Phone-width frame shown on desktop/tablet screens (core/device-frame.js). */
     deviceFrame: {
       title: 'Tripti & Saurav wedding invitation'
@@ -22,9 +24,10 @@ window.WEDDING_CONFIG = {
 
     /** Locked cover card with names, dates, and countdown. */
     cover: {
-      monogram: 'T&S',
+      monogramAlt: 'Tripti and Saurav monogram logo',
       welcome: 'Together with our families',
       bride: 'Tripti',
+      conjunction: '&',
       groom: 'Saurav',
       date: 'January 31 – February 2, 2027',
       days: 'Days',
@@ -76,8 +79,8 @@ window.WEDDING_CONFIG = {
     /** Venue card and map links. */
     venue: {
       eyebrow: 'Where to Find Us',
-      title: 'Main Wedding Venue',
-      description: 'Haldi, Sangeet, Baraat & Phere, and Reception take place at Anant Palace. Mehendi is at the bride’s home in Rajnandgaon.',
+      title: 'Wedding Venue',
+      description: 'Mehendi is at the bride’s home in Rajnandgaon. Haldi, Sangeet, Baraat & Phere, and Reception take place at Anant Palace.',
       pinLabel: 'Open Anant Palace in Google Maps',
       mapsLink: 'Open Anant Palace in Google Maps'
     },

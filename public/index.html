@@ -40,6 +40,7 @@
 
   <!-- Background music; source is set by js/features/audio.js -->
   <audio id="bg-music" loop preload="auto"></audio>
+  <button type="button" id="language-toggle" class="language-toggle" lang="hi" data-copy="language.next" hidden></button>
 
   <!-- LOCKED COVER / HERO -->
   <header class="hero">
@@ -66,9 +67,11 @@
 
     <!-- Arched card: monogram, names, dates, countdown, venue, and "Open!" -->
     <div class="hero-card">
-      <div class="monogram" aria-hidden="true" data-copy="cover.monogram"></div>
+      <div class="monogram">
+        <img src="./images/couple-monogram.jpeg" alt="" data-copy="cover.monogramAlt" data-copy-attribute="alt" width="72" height="70" decoding="async" />
+      </div>
       <p class="subtitle" data-copy="cover.welcome"></p>
-      <h1><span data-copy="cover.bride"></span> <span class="amp">&amp;</span> <span data-copy="cover.groom"></span></h1>
+      <h1><span data-copy="cover.bride"></span> <span class="amp" data-copy="cover.conjunction"></span> <span data-copy="cover.groom"></span></h1>
       <p class="date-banner" data-copy="cover.date"></p>
 
       <!-- Countdown digits are written by js/features/countdown.js -->
@@ -204,6 +207,7 @@
 
   <!-- Scripts loaded in dependency order (defer preserves order & works over file://) -->
   <script src="./js/content/invitation.js" defer></script>
+  <script src="./js/content/hindi.js" defer></script>
   <script src="./js/features/countdown.js" defer></script>
   <script src="./js/features/audio.js" defer></script>
   <script src="./js/features/lightbox.js" defer></script>

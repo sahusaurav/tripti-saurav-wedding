@@ -9,7 +9,7 @@ window.WeddingApp = window.WeddingApp || {};
  * @param {{ src: string, volume?: number }} audioConfig - Track location and volume (0–1).
  * @param {{ play: string, pause: string }} copy - Button labels from the content file.
  * @param {{ audioEl: HTMLAudioElement, toggleBtn: HTMLButtonElement, labelEl: HTMLElement }} elements
- * @returns {{ play: () => Promise<void> }} Lets the opening flow start music from a user tap.
+ * @returns {{ play: () => Promise<void>, updateCopy: (labels: { play: string, pause: string }) => void }}
  */
 window.WeddingApp.initAudio = function initAudio(audioConfig, copy, elements) {
   const { audioEl, toggleBtn, labelEl } = elements;
@@ -47,13 +47,12 @@ window.WeddingApp.initAudio = function initAudio(audioConfig, copy, elements) {
   audioEl.addEventListener('pause', syncUI);
   toggleBtn.addEventListener('click', toggle);
 
-  // Stop background music politely when guest leaves the tab/browser or locks phone
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && !audioEl.paused) {
-      audioEl.pause();
-    }
-  });
-
   syncUI();
-  return { play };
+  return {
+    play,
+    updateCopy(labels) {
+      copy = labels;
+      syncUI();
+    }
+  };
 };

@@ -53,3 +53,9 @@
   --reception-fg: #364a54;
   --reception-bd: #cdd8de;
 }
+
+:root:lang(hi) {
+  --font-serif: 'Nirmala UI', 'Noto Sans Devanagari', Mangal, sans-serif;
+  --font-script: var(--font-serif);
+  --font-sans: var(--font-serif);
+}

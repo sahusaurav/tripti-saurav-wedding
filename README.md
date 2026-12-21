@@ -15,8 +15,9 @@ A mobile-first, interactive wedding invitation built from scratch with **plain H
 | **Guided opening** | **Open!** starts the music and reveals an animated GIF welcome; **Explore Events** unlocks after it plays. |
 | **Event posters** | Five full-artwork posters (Mehendi → Reception) shown uncropped, with the schedule duplicated in hidden text for screen readers. |
 | **Photo slideshow** | Accessible lightbox with tap, swipe, arrow keys, Escape, focus trapping, and focus return. |
-| **Content-driven** | Every visible word comes from one content file; the HTML contains no hard-coded guest text. |
-| **Accessible & polite** | Semantic landmarks, ARIA labels, keyboard support, reduced-motion support, and music that pauses when the tab is hidden. |
+| **Content-driven** | Invitation copy is kept in content files, separate from the HTML. |
+| **English / हिन्दी** | Use the top-right switch to change the invitation text. Hindi event descriptions appear below the original posters; photos, music, and external links stay the same. |
+| **Accessible & polite** | Semantic landmarks, ARIA labels, keyboard support, reduced-motion support, and music that isn't forcibly paused when the tab is hidden. |
 | **Tested & automated** | Node's built-in test runner checks content bindings, asset paths, countdown math, and the phone-frame logic. GitHub Actions runs the tests on every push. |
 
 ## 🧭 The guest journey
@@ -53,7 +54,8 @@ tripti-saurav-wedding/
 │   │   └── device-frame.css      Phone-width frame used on desktop/tablet screens
 │   ├── js/
 │   │   ├── core/device-frame.js  Decides when to show the phone frame (runs before paint)
-│   │   ├── content/invitation.js ★ All text, schedule, photos, venue, and RSVP settings
+│   │   ├── content/invitation.js ★ English copy, schedule, photos, venue, and RSVP settings
+│   │   ├── content/hindi.js      Hindi translations and translated accessibility labels
 │   │   ├── features/             countdown.js · audio.js · lightbox.js
 │   │   ├── ui/render.js          Builds the page from the content file (no innerHTML)
 │   │   └── main.js               Entry point: rendering, features, opening sequence
@@ -82,13 +84,16 @@ To see the true phone layout, narrow the browser window below 600 px or use your
 
 ## ✏️ Customize it
 
-Almost every change happens in **one file**: [`public/js/content/invitation.js`](public/js/content/invitation.js).
+Invitation text and content are maintained in the content files: [`invitation.js`](public/js/content/invitation.js) for English and [`hindi.js`](public/js/content/hindi.js) for Hindi.
 
 | I want to change… | Edit |
 | --- | --- |
-| Names, headings, button labels, any visible text | `copy` in `invitation.js` |
-| Event date, time, dress code, description | `events` in `invitation.js` **and** the poster image |
-| Gallery photos and captions | `photos` in `invitation.js` |
+| Names, headings, button labels, any visible English text | `copy` in `invitation.js` |
+| Hindi text and translated accessibility labels | `hindi.js` |
+| Event date, time, dress code, English description | `events` in `invitation.js` **and** the poster image |
+| Hindi event descriptions | `events` in `hindi.js` |
+| Gallery photos and English captions | `photos` in `invitation.js` |
+| Hindi photo captions and accessibility labels | `photos` in `hindi.js` |
 | Venue or Google Maps link | `venue` in `invitation.js` |
 | RSVP form link | `rsvp.formUrl` in `invitation.js` |
 | Countdown target | `countdownTarget` in `invitation.js` |

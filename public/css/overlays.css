@@ -2,6 +2,21 @@
  * Overlays — elements that float above the page: the music toggle and photo slideshow.
  */
 
+.language-toggle {
+  position: fixed;
+  top: max(0.5rem, env(safe-area-inset-top, 0px));
+  right: max(0.5rem, env(safe-area-inset-right, 0px));
+  z-index: 900;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--primary);
+  font: 500 0.85rem var(--font-sans);
+  cursor: pointer;
+}
+
 /* Floating Music Toggle (safe-area aware for iPhone Home Indicator) */
 .music-toggle {
   position: fixed;

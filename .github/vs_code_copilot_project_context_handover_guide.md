@@ -16,7 +16,7 @@ public/
     device-frame.css    Phone-width frame shown on desktop/tablet screens
   js/
     core/               Phone-frame decision (loads synchronously in <head>)
-    content/            Invitation copy, schedules, URLs, and media references
+    content/            English invitation configuration and Hindi translations
     features/           Countdown, background audio, and slideshow behavior
     ui/                 DOM rendering and data-copy bindings
     main.js             Initialization and invitation transitions
@@ -27,9 +27,11 @@ test/                   Node checks for copy, assets, countdown, and phone frame
 .github/workflows/      CI and manual GitHub Pages deployment
 ```
 
-The browser first runs [the device-frame script](../public/js/core/device-frame.js) in `<head>`, then loads deferred scripts in dependency order: [content](../public/js/content/invitation.js), feature scripts, [renderer](../public/js/ui/render.js), then [initialization](../public/js/main.js). They share a small `WeddingApp` namespace so the page can also be opened from disk. Guest-facing copy lives in the content file; `data-copy` binds text and `data-copy-attribute` binds accessibility labels. Bindings write plain text rather than HTML. The document title and social metadata are deliberate exceptions because preview crawlers may not execute scripts.
+The browser first runs [the device-frame script](../public/js/core/device-frame.js) in `<head>`, then loads deferred scripts in dependency order: [English content](../public/js/content/invitation.js), [Hindi translations](../public/js/content/hindi.js), feature scripts, [renderer](../public/js/ui/render.js), then [initialization](../public/js/main.js). They share a small `WeddingApp` namespace so the page can also be opened from disk. `data-copy` binds text and `data-copy-attribute` binds accessibility labels. Bindings write plain text rather than HTML. The document title and social metadata are deliberate exceptions because preview crawlers may not execute scripts.
 
 ## The guest journey
+
+The language switch updates the invitation in place. Keep [Hindi copy](../public/js/content/hindi.js) in sync with the English configuration; event translations are keyed by event ID and photo translations by filename. Hindi event descriptions appear beneath the unchanged English posters, while poster dates, times, and dress codes are omitted. External Google Forms and Maps pages are not translated by this switch.
 
 0. **Always mobile.** On viewports wider than 600px, the top-level page becomes a host: it hides its own content and shows the same URL in a 430px-wide `<iframe>` (`--device-frame-width`). The framed copy detects it is embedded and runs normally, so phone media queries and units apply. Phones render directly with no frame.
 1. **Cover.** Scrolling is locked until **Open!**. The countdown shows days, hours, and minutes until noon IST on February 2, 2027.

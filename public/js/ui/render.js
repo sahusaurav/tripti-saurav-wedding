@@ -86,11 +86,13 @@ function createClockIcon() {
  * @param {HTMLElement} container - Element that receives the cards.
  * @param {object[]} events - `WEDDING_CONFIG.events`.
  * @param {object} copy - `WEDDING_CONFIG.copy.festivities`.
+ * @returns A callback to update copy without replacing cards or artwork.
  */
 window.WeddingApp.renderEvents = function renderEvents(container, events, copy) {
   const fragment = document.createDocumentFragment();
+  const updateCards = [];
   // Format dates in IST at noon so no guest time zone can shift the displayed day.
-  const dateParts = (iso, options) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', ...options })
+  const dateParts = (iso, locale, options) => new Intl.DateTimeFormat(locale, { timeZone: 'Asia/Kolkata', ...options })
     .format(new Date(`${iso}T12:00:00+05:30`));
 
   events.forEach((event, index) => {
@@ -105,16 +107,15 @@ window.WeddingApp.renderEvents = function renderEvents(container, events, copy) 
     awning.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < 11; i += 1) awning.appendChild(el('span'));
 
-    const chapter = el('p', 'event-chapter', copy.chapterLabel(String(index + 1).padStart(2, '0')));
-    const title = el('h3', 'event-title', event.title);
+    const chapter = el('p', 'event-chapter');
+    const title = el('h3', 'event-title');
     title.id = `event-title-${event.id}`;
 
     // Artwork: the configured image, or the mandala motif as a placeholder.
     const art = el('div', 'event-art');
-    if (event.image) {
-      const img = el('img');
+    const img = event.image ? el('img') : null;
+    if (img) {
       img.src = event.image;
-      img.alt = event.imageAlt;
       // Intrinsic size reserves space before the image loads, avoiding layout shift.
       img.width = event.imageWidth || 1080;
       img.height = event.imageHeight || 1440;
@@ -130,40 +131,54 @@ window.WeddingApp.renderEvents = function renderEvents(container, events, copy) 
 
     const date = el('time', 'event-date');
     date.dateTime = event.date;
-    date.append(
-      el('span', 'event-date-month', dateParts(event.date, { month: 'short' })),
-      el('span', 'event-date-day', dateParts(event.date, { day: 'numeric' })),
-      el('span', 'event-date-weekday', dateParts(event.date, { weekday: 'long' }))
-    );
+    const month = el('span', 'event-date-month');
+    const day = el('span', 'event-date-day');
+    const weekday = el('span', 'event-date-weekday');
+    date.append(month, day, weekday);
 
     const time = el('p', 'event-time');
-    time.append(createClockIcon(), el('span', null, event.time));
+    const startTime = el('span');
+    time.append(createClockIcon(), startTime);
 
     const wear = el('p', 'event-wear');
-    wear.append(el('span', 'event-wear-label', copy.dressCodeLabel), el('span', 'event-wear-text', event.dressCode));
+    const wearLabel = el('span', 'event-wear-label');
+    const wearText = el('span', 'event-wear-text');
+    wear.append(wearLabel, wearText);
 
     info.append(date, time, wear);
 
-    const details = el('p', 'event-details', event.description);
-    if (event.location) {
-      // Keep the private venue beside the event description, beneath the poster.
-      details.appendChild(el('span', 'event-location', `${copy.venueLabel} ${event.location}`));
-    }
+    const details = el('p', 'event-details');
+    const description = el('span');
+    details.appendChild(description);
+    const location = event.location ? el('span', 'event-location') : null;
+    if (location) details.appendChild(location);
 
-    if (hasPoster) {
-      // The poster prints these details, so keep them only for assistive technology.
-      title.classList.add('sr-only');
-      info.classList.add('sr-only');
-    } else {
-      card.append(awning, chapter);
-    }
-    card.append(title);
-    card.append(art, info, details);
+    if (hasPoster) card.append(art, title, info, details);
+    else card.append(awning, chapter, title, art, info, details);
     fragment.appendChild(card);
+
+    updateCards.push((translated, labels, locale) => {
+      chapter.textContent = labels.chapterLabel(String(index + 1).padStart(2, '0'));
+      title.textContent = translated.title;
+      if (img) img.alt = translated.imageAlt;
+      month.textContent = dateParts(event.date, locale, { month: 'short' });
+      day.textContent = dateParts(event.date, locale, { day: 'numeric' });
+      weekday.textContent = dateParts(event.date, locale, { weekday: 'long' });
+      startTime.textContent = translated.time;
+      wearLabel.textContent = labels.dressCodeLabel;
+      wearText.textContent = translated.dressCode;
+      description.textContent = translated.description;
+      if (location) location.textContent = `${labels.venueLabel} ${translated.location}`;
+    });
   });
 
+  const updateCopy = (translations, labels, locale = 'en-IN') => {
+    updateCards.forEach((update, index) => update(translations[index], labels, locale));
+  };
+  updateCopy(events, copy);
   // Single DOM write keeps rendering fast and avoids repeated layout.
   container.replaceChildren(fragment);
+  return updateCopy;
 };
 
 /**
@@ -186,11 +201,12 @@ window.WeddingApp.renderVenue = function renderVenue(venue, elements) {
  * @param {HTMLElement} container - Grid element.
  * @param {{ src: string, alt: string, caption: string }[]} photos - `WEDDING_CONFIG.photos`.
  * @param {object} copy - `WEDDING_CONFIG.copy.gallery`.
- * @returns {HTMLElement[]} Cards, passed to initLightbox().
+ * @returns Cards for the lightbox and a callback to update their text in place.
  */
 window.WeddingApp.renderGallery = function renderGallery(container, photos, copy) {
   const fragment = document.createDocumentFragment();
   const cards = [];
+  const updateCards = [];
 
   photos.forEach((photo, index) => {
     // The card behaves like a button so keyboard and screen-reader users can open it.
@@ -198,7 +214,6 @@ window.WeddingApp.renderGallery = function renderGallery(container, photos, copy
     card.className = 'photo-card';
     card.setAttribute('role', 'button');
     card.tabIndex = 0;
-    card.setAttribute('aria-label', copy.photoLabel(index + 1, photo.caption));
 
     // Fixed-ratio frame crops photos consistently without distorting them.
     const frame = document.createElement('div');
@@ -206,22 +221,29 @@ window.WeddingApp.renderGallery = function renderGallery(container, photos, copy
 
     const img = document.createElement('img');
     img.src = photo.src;
-    img.alt = photo.alt;
     img.loading = 'lazy';
     img.decoding = 'async';
 
     const caption = document.createElement('div');
     caption.className = 'photo-caption';
-    caption.textContent = photo.caption;
 
     frame.appendChild(img);
     card.append(frame, caption);
     fragment.appendChild(card);
     cards.push(card);
+    updateCards.push((translated, labels) => {
+      card.setAttribute('aria-label', labels.photoLabel(index + 1, translated.caption));
+      img.alt = translated.alt;
+      caption.textContent = translated.caption;
+    });
   });
 
+  const updateCopy = (translations, labels) => {
+    updateCards.forEach((update, index) => update(translations[index], labels));
+  };
+  updateCopy(photos, copy);
   container.replaceChildren(fragment);
-  return cards;
+  return { cards, updateCopy };
 };
 
 /**

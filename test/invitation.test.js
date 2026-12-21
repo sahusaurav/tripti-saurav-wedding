@@ -44,6 +44,57 @@ test('all guest-facing HTML bindings point to configured copy', () => {
   }
 });
 
+test('Hindi covers all invitation copy and translates event and gallery text', () => {
+  const browser = vm.createContext({ window: {} });
+  vm.runInContext(read('js/content/hindi.js'), browser);
+  const hindi = browser.window.WEDDING_HINDI;
+  assert.equal(hindi.copy.cover.conjunction, 'संग');
+  assert.ok(!JSON.stringify(hindi).includes('तृप्ति और सौरभ'));
+  function checkCopy(base, translated) {
+    for (const [key, value] of Object.entries(base)) {
+      if (key === 'deviceFrame') continue;
+      assert.ok(Object.hasOwn(translated, key), `Missing Hindi translation: ${key}`);
+      if (typeof value === 'object') checkCopy(value, translated[key]);
+      else if (typeof value === 'function') assert.match(translated[key](1, 'तस्वीर'), /[\u0900-\u097F]/u);
+      else assert.ok(translated[key].trim(), key);
+    }
+  }
+  checkCopy(config.copy, hindi.copy);
+  const { name, address } = config.venue;
+  checkCopy({ name, address }, hindi.venue);
+  for (const event of config.events) {
+    const fields = ['title', 'time', 'dressCode', 'imageAlt', 'description'];
+    if (event.location) fields.push('location');
+    for (const field of fields) assert.match(hindi.events[event.id][field], /[\u0900-\u097F]/u);
+  }
+  for (const { src } of config.photos) {
+    const { alt, caption } = hindi.photos[path.basename(src)];
+    assert.match(alt, /[\u0900-\u097F]/u);
+    assert.match(caption, /[\u0900-\u097F]/u);
+  }
+  assert.match(hindi.rsvp.buttonLabel, /[\u0900-\u097F]/u);
+});
+
+test('Hindi mode hides translated poster date, time, and dress-code details', () => {
+  const coverStyles = read('css/cover.css');
+  const sectionStyles = read('css/sections.css');
+  assert.doesNotMatch(coverStyles, /\.hero:lang\(hi\)\s+\.date-banner\s*\{\s*display:\s*none/s);
+  assert.match(sectionStyles, /\.has-poster:lang\(hi\)\s+\.event-info\s*\{[^}]*display:\s*none/s);
+});
+
+test('Sangeet uses एवं and background audio preserves playback across tab switches', () => {
+  const browser = vm.createContext({ window: {} });
+  vm.runInContext(read('js/content/hindi.js'), browser);
+  assert.match(
+    browser.window.WEDDING_HINDI.events.sangeet.imageAlt,
+    /तृप्ति एवं सौरभ/
+  );
+  assert.doesNotMatch(
+    read('js/features/audio.js'),
+    /visibilitychange|document\.hidden/
+  );
+});
+
 test('Mehendi venue is grouped with event details beneath the poster', () => {
   const element = (tag) => ({
     tag,

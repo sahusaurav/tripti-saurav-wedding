@@ -259,6 +259,7 @@
   padding-inline: 1.25rem;
   font-size: clamp(0.86rem, 3.3vw, 0.92rem);
   color: var(--muted);
+  white-space: pre-line;
 }
 
 .event-location {
@@ -288,8 +289,18 @@
   margin-top: clamp(0.9rem, 3vw, 1.2rem);
 }
 
+/* English poster details are printed in the artwork; show the Hindi translation below it. */
+.has-poster:lang(hi) .event-info {
+  display: none;
+}
+
+.has-poster:lang(hi) .event-title {
+  margin-top: 0.85rem;
+}
+
 /* Visually hidden but still read by screen readers */
-.sr-only {
+.sr-only,
+.has-poster:lang(en) :is(.event-title, .event-info) {
   position: absolute !important;
   width: 1px;
   height: 1px;

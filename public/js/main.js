@@ -28,22 +28,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 1. Prepare content before enabling the cover controls.
   app.renderCopy(document, config.copy);
-  app.renderEvents(document.getElementById('events-timeline'), config.events, config.copy.festivities);
+  const updateEventCopy = app.renderEvents(document.getElementById('events-timeline'), config.events, config.copy.festivities);
 
-  app.renderVenue(config.venue, {
+  const venueElements = {
     bannerEl: document.getElementById('venue-banner'),
     nameEl: document.getElementById('venue-name'),
     addressEl: document.getElementById('venue-address'),
     mapLinkEl: document.getElementById('venue-map-link'),
     iconLinkEl: document.getElementById('venue-icon-link')
-  });
+  };
+  app.renderVenue(config.venue, venueElements);
 
-  const photoCards = app.renderGallery(document.getElementById('gallery-grid'), config.photos, config.copy.gallery);
+  const gallery = app.renderGallery(document.getElementById('gallery-grid'), config.photos, config.copy.gallery);
 
-  app.renderRsvp(config.rsvp, {
+  const rsvpElements = {
     linkEl: document.getElementById('rsvp-link'),
     embedEl: document.getElementById('rsvp-embed')
-  });
+  };
+  app.renderRsvp(config.rsvp, rsvpElements);
 
   // 2. Initialize interactive modules
   app.initCountdown(config.countdownTarget, {
@@ -58,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     labelEl: document.getElementById('music-label')
   });
 
-  app.initLightbox(photoCards, {
+  app.initLightbox(gallery.cards, {
     root: document.getElementById('lightbox'),
     imgEl: document.getElementById('lightbox-img'),
     captionEl: document.getElementById('lightbox-caption'),
@@ -66,6 +68,24 @@ document.addEventListener('DOMContentLoaded', () => {
     prevBtn: document.getElementById('lightbox-prev'),
     nextBtn: document.getElementById('lightbox-next')
   });
+
+  const languageToggle = document.getElementById('language-toggle');
+  languageToggle.addEventListener('click', () => {
+    const useHindi = document.documentElement.lang === 'en';
+    const hindi = window.WEDDING_HINDI;
+    const copy = useHindi ? hindi.copy : config.copy;
+    document.documentElement.lang = useHindi ? 'hi' : 'en';
+    languageToggle.lang = useHindi ? 'en' : 'hi';
+    document.title = copy.pageTitle;
+    app.renderCopy(document, copy);
+    updateEventCopy(useHindi ? config.events.map(({ id }) => hindi.events[id]) : config.events,
+      copy.festivities, useHindi ? 'hi-IN' : 'en-IN');
+    gallery.updateCopy(useHindi ? config.photos.map(({ src }) => hindi.photos[src.split('/').pop()]) : config.photos, copy.gallery);
+    app.renderVenue(useHindi ? { ...config.venue, ...hindi.venue } : config.venue, venueElements);
+    rsvpElements.linkEl.textContent = useHindi ? hindi.rsvp.buttonLabel : config.rsvp.buttonLabel;
+    audio.updateCopy(copy.music);
+  });
+  languageToggle.hidden = false;
 
   // 3. Opening sequence: cover → GIF welcome → festivities.
   const avatarIntro = document.getElementById('avatar-intro');
