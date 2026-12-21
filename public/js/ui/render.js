@@ -112,15 +112,23 @@ window.WeddingApp.renderEvents = function renderEvents(container, events, copy) 
     // Artwork: the configured image, or the mandala motif as a placeholder.
     const art = el('div', 'event-art');
     if (event.image) {
+      const picture = el('picture');
+      if (event.imageFallback) {
+        const source = el('source');
+        source.type = 'image/webp';
+        source.srcset = event.image;
+        picture.appendChild(source);
+      }
       const img = el('img');
-      img.src = event.image;
+      img.src = event.imageFallback || event.image;
       img.alt = event.imageAlt;
       // Intrinsic size reserves space before the image loads, avoiding layout shift.
       img.width = event.imageWidth || 1080;
       img.height = event.imageHeight || 1440;
       img.loading = 'lazy';
       img.decoding = 'async';
-      art.appendChild(img);
+      picture.appendChild(img);
+      art.appendChild(picture);
     } else {
       art.appendChild(createMotif());
     }
@@ -204,9 +212,15 @@ window.WeddingApp.renderGallery = function renderGallery(container, photos, copy
     const frame = document.createElement('div');
     frame.className = 'photo-frame';
 
+    const picture = document.createElement('picture');
+    const source = document.createElement('source');
+    source.type = 'image/webp';
+    source.srcset = photo.src;
     const img = document.createElement('img');
-    img.src = photo.src;
+    img.src = photo.fallbackSrc || photo.src;
     img.alt = photo.alt;
+    img.width = photo.width || 1200;
+    img.height = photo.height || 1500;
     img.loading = 'lazy';
     img.decoding = 'async';
 
@@ -214,7 +228,8 @@ window.WeddingApp.renderGallery = function renderGallery(container, photos, copy
     caption.className = 'photo-caption';
     caption.textContent = photo.caption;
 
-    frame.appendChild(img);
+    picture.append(source, img);
+    frame.appendChild(picture);
     card.append(frame, caption);
     fragment.appendChild(card);
     cards.push(card);
@@ -222,21 +237,4 @@ window.WeddingApp.renderGallery = function renderGallery(container, photos, copy
 
   container.replaceChildren(fragment);
   return cards;
-};
-
-/**
- * Points the RSVP button at the form, and optionally shows an inline embed.
- * @param {{ formUrl: string, buttonLabel: string, showEmbed: boolean, embedUrl: string | null }} rsvp
- * @param {{ linkEl: HTMLAnchorElement, embedEl: HTMLIFrameElement }} elements
- */
-window.WeddingApp.renderRsvp = function renderRsvp(rsvp, elements) {
-  elements.linkEl.href = rsvp.formUrl;
-  elements.linkEl.textContent = rsvp.buttonLabel;
-
-  if (rsvp.showEmbed && rsvp.embedUrl) {
-    elements.embedEl.src = rsvp.embedUrl;
-    elements.embedEl.hidden = false;
-  } else {
-    elements.embedEl.hidden = true;
-  }
 };

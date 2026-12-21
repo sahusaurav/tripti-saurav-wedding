@@ -1,24 +1,19 @@
-/**
- * @file Optional local preview server.
- *
- * The invitation is a static site (see /public) and can be opened directly from disk
- * or hosted on GitHub Pages. This tiny Express server exists only so you can preview
- * it over http://, which is closer to real hosting (for example, for audio playback).
- *
- * Usage: `npm install` once, then `npm start` and open http://localhost:3000.
- */
+require('./config/load-env');
+const { createApp } = require('./api/app');
 const express = require('express');
-const path = require('node:path');
+const { createRequestObservability } = require('./api/observability');
 
+const port = Number(process.env.PORT || 3000);
+const weddingApp = createApp();
+const observability = createRequestObservability();
 const app = express();
-// Allow the port to be overridden, e.g. `PORT=8080 npm start`.
-const port = process.env.PORT || 3000;
-
-// Don't advertise the server technology in response headers.
 app.disable('x-powered-by');
-// Serve /public as-is; missing assets return 404 rather than falling back to HTML.
-app.use(express.static(path.join(__dirname, 'public')));
-
-app.listen(port, () => {
-  console.log(`Wedding invitation live on http://localhost:${port}`);
+app.use(observability.middleware);
+app.get('/api/ops/metrics', (req, res) => {
+  const adminToken = process.env.ADMIN_API_TOKEN;
+  if (!adminToken) return res.status(503).json({ error: 'Admin access is not configured.' });
+  if (req.get('authorization') !== `Bearer ${adminToken}`) return res.status(401).json({ error: 'Authentication required.' });
+  return res.json(observability.snapshot());
 });
+app.use(weddingApp);
+app.listen(port, () => console.log(`Wedding invitation and RSVP API live on http://localhost:${port}`));

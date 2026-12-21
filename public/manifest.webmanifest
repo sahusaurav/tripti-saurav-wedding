@@ -1,0 +1,11 @@
+{
+  "name": "Tripti & Saurav Wedding Invitation",
+  "short_name": "Tripti & Saurav",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf6f0",
+  "theme_color": "#faf6f0",
+  "icons": [
+    { "src": "./images/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

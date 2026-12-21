@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 jobs:
-  # Runs `npm test` (Node built-in test runner; no npm install required).
+  # Install locked dependencies and run frontend plus API tests.
   check:
     runs-on: ubuntu-latest
     steps:
@@ -22,13 +22,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      # Static-site tests use only Node built-ins; Express is for local preview.
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
       - run: npm test
 
   # Uploads /public as the site and publishes it to GitHub Pages.
   deploy:
     # A push checks the site but never publishes personal content automatically.
-    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch && vars.WEDDING_API_BASE_URL != ''
     needs: check
     runs-on: ubuntu-latest
     permissions:
@@ -43,6 +47,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Configure the public API origin
+        env:
+          WEDDING_API_BASE_URL: ${{ vars.WEDDING_API_BASE_URL }}
+        run: node scripts/configure-public-api.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
