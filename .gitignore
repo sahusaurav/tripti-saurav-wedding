@@ -1,0 +1,18 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Keep original and superseded uploads local; the invitation uses optimized copies.
+/public/audio/wedding-song1.mp3
+/public/audio/wedding-song2.mp3
+/public/images/7Vachan wed-*.jpg
+/public/images/DSC*.jpg
+/public/images/hero1.jpg
+/public/images/haldi.jpg
+/public/images/mehendi.jpg
+/public/images/reception.jpg
+/public/images/sangeet.jpg
+/public/images/wedding.jpg
+/public/images/wedding-baraat-phere.jpg

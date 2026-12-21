@@ -1,0 +1,55 @@
+/*
+ * Design tokens — the single place for colors, fonts, and layout constants.
+ * Prefer these variables over hard-coded values in other stylesheets.
+ */
+:root {
+  /* Layout: width of the phone column used on desktop/tablet (see device-frame.css) */
+  --device-frame-width: 430px;
+
+  /* Palette: Ivory, Botanical Sage & Champagne Gold */
+  --bg: #faf6f0;
+  --bg-alt: #f2ebe0;
+  --surface: #ffffff;
+  --primary: #2f4538;
+  --primary-hover: #23352b;
+  --primary-soft: #63796a;
+  --gold: #b89352;
+  --gold-light: #e7d9bd;
+  --text: #2e2b26;
+  --muted: #6c655b;
+  --border: rgba(184, 147, 82, 0.34);
+  --border-subtle: rgba(184, 147, 82, 0.24);
+  --shadow: 0 18px 46px rgba(47, 69, 56, 0.08);
+  --shadow-hover: 0 22px 50px rgba(47, 69, 56, 0.13);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-sans: 'Poppins', sans-serif;
+
+  /* Event Theme Accents: dot = accent, bg = card wash, fg = ink, bd = border */
+  --mehendi-dot: #3f7d58;
+  --mehendi-bg: #e8f2eb;
+  --mehendi-fg: #244d35;
+  --mehendi-bd: #c7decb;
+
+  --haldi-dot: #e6b400;
+  --haldi-bg: #fff3b0;
+  --haldi-fg: #6e5000;
+  --haldi-bd: #f0d775;
+
+  --sangeet-dot: #6b6399;
+  --sangeet-bg: #efedf7;
+  --sangeet-fg: #433b6e;
+  --sangeet-bd: #d5d0eb;
+
+  --wedding-dot: #b89352;
+  --wedding-bg: #f6efe2;
+  --wedding-fg: #6c4f21;
+  --wedding-bd: #e4d4b7;
+
+  --reception-dot: #5b707c;
+  --reception-bg: #eaf0f2;
+  --reception-fg: #364a54;
+  --reception-bd: #cdd8de;
+}

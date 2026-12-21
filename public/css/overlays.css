@@ -1,0 +1,169 @@
+/*
+ * Overlays — elements that float above the page: the music toggle and photo slideshow.
+ */
+
+/* Floating Music Toggle (safe-area aware for iPhone Home Indicator) */
+.music-toggle {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: 900;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 253, 249, 0.94);
+  color: var(--primary);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 0.6rem 1.05rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(47, 69, 56, 0.2);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease;
+}
+
+.music-toggle[hidden] {
+  display: none;
+}
+
+/* Pressed and hover feedback */
+.music-toggle:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .music-toggle:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Status dot: grey when paused, pulsing green while playing */
+.music-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #aba498;
+}
+
+.music-toggle.is-playing .music-dot {
+  background: var(--mehendi-dot);
+  box-shadow: 0 0 0 0 rgba(63, 125, 88, 0.6);
+  animation: pulse 1.6s infinite;
+}
+
+/* Expanding ring around the dot while music plays */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(63, 125, 88, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(63, 125, 88, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(63, 125, 88, 0); }
+}
+
+/* Slideshow Lightbox (swipe & pinch-zoom friendly) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(25, 34, 29, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(4rem, env(safe-area-inset-top, 0px))
+    max(1rem, env(safe-area-inset-right, 0px))
+    max(1.25rem, env(safe-area-inset-bottom, 0px))
+    max(1rem, env(safe-area-inset-left, 0px));
+  touch-action: pinch-zoom;
+  overscroll-behavior: contain;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+/* Enlarged photo, framed in white and never taller than the viewport */
+.lightbox img {
+  max-width: min(94vw, 680px);
+  max-height: 68svh;
+  border-radius: 10px;
+  border: 4px solid #fffdf9;
+  object-fit: contain;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Caption with "(n / total)" position */
+.lightbox-caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold-light);
+  margin-top: 0.85rem;
+  font-size: clamp(1rem, 4vw, 1.15rem);
+  text-align: center;
+  max-width: 90vw;
+}
+
+/* Previous/next buttons at the left and right edges (wide screens) */
+.lightbox-controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Round translucent control buttons (48px touch targets) */
+.lightbox-btn {
+  pointer-events: auto;
+  background: rgba(255, 253, 249, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 253, 249, 0.34);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 1.45rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-btn:active {
+  background: rgba(255, 253, 249, 0.28);
+}
+
+/* Close button pinned to the top-right corner */
+.lightbox-close {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top, 0px));
+  right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/* Move Prev/Next buttons below caption on phones for thumb reach & clear portrait photos */
+@media (max-width: 640px) {
+  .lightbox-controls {
+    position: static;
+    transform: none;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 0;
+    margin-top: 0.9rem;
+    pointer-events: auto;
+  }
+}
+
+/* Respect the system "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  .music-toggle.is-playing .music-dot {
+    animation: none;
+  }
+}

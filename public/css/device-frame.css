@@ -1,0 +1,32 @@
+/*
+ * Device frame — "always mobile" presentation for desktop and tablet screens.
+ *
+ * core/device-frame.js adds `.device-frame-host` to <html> on viewports wider than a
+ * phone and then replaces the page with a phone-width <iframe> of the same invitation.
+ * Because the iframe's viewport is phone-sized, the invitation's mobile styles apply
+ * unchanged inside it. These rules only style the host page around that frame.
+ */
+
+/* Host page fills the window without its own scrollbars; the frame scrolls instead. */
+html.device-frame-host,
+html.device-frame-host body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Hide the full-width invitation immediately, before JavaScript mounts the frame. */
+html.device-frame-host body > :not(.device-frame) {
+  display: none !important;
+}
+
+/* Phone-width column, centered on the ivory backdrop inherited from base.css. */
+.device-frame {
+  display: block;
+  width: min(100%, var(--device-frame-width));
+  height: 100%;
+  margin: 0 auto;
+  border: 0;
+  background: var(--bg);
+  /* Outline drawn with shadows so the frame's inner viewport keeps the full width. */
+  box-shadow: 0 0 0 1px var(--border-subtle), 0 0 60px rgba(47, 69, 56, 0.16);
+}

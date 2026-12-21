@@ -1,0 +1,242 @@
+/*
+ * Base styles — reset, page background, shared buttons, section layout, and
+ * scroll-reveal states used by every section of the invitation.
+ */
+
+/* Minimal reset: predictable sizing and no browser default spacing */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Root: smooth in-page scrolling and no automatic font inflation on phones */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Lock page behind cover on iOS Safari & Android until "Open!" is tapped */
+html.locked,
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+  height: 100svh;
+  overscroll-behavior: none;
+}
+
+body.locked {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+}
+
+/* Freeze the page behind the photo slideshow (toggled by features/lightbox.js) */
+html.lightbox-open,
+body.lightbox-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Ivory page with a faint gold-and-sage dot pattern */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(rgba(184, 147, 82, 0.1) 1px, transparent 1px),
+    radial-gradient(rgba(99, 121, 106, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+/* Remove mobile tap delay & harsh gray flash */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(184, 147, 82, 0.16);
+}
+
+/* Visible gold focus ring for keyboard users only */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Shared Primary Button (48px thumb target) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  background: var(--primary);
+  color: #fdfbf7;
+  text-decoration: none;
+  border: 1px solid var(--primary);
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0.85rem 2.2rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.94rem;
+  letter-spacing: 0.6px;
+  box-shadow: 0 10px 26px rgba(47, 69, 56, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Pressed feedback on touch */
+.btn-primary:active {
+  transform: scale(0.98);
+  background: var(--primary-hover);
+}
+
+/* Hover lift only on devices with a real mouse, so taps never leave a stuck hover */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(47, 69, 56, 0.28);
+  }
+}
+
+/* Expanding Content & Scroll Reveal: main.js adds .is-open / .is-visible to fade in */
+.invitation-content {
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.invitation-content[hidden] {
+  display: none;
+}
+
+.invitation-content.is-open {
+  opacity: 1;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Shared Section Layout with safe-area padding */
+section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5.2rem)
+    max(1rem, env(safe-area-inset-right, 0px))
+    clamp(3rem, 7vw, 5.2rem)
+    max(1rem, env(safe-area-inset-left, 0px));
+}
+
+/* Section headings: script eyebrow, serif title, muted description, ornament */
+.section-header {
+  text-align: center;
+  margin-bottom: clamp(1.9rem, 5vw, 2.8rem);
+}
+
+.section-header-tight {
+  margin-bottom: 1.5rem;
+}
+
+.section-eyebrow {
+  font-family: var(--font-script);
+  font-size: clamp(1.6rem, 5vw, 1.85rem);
+  color: var(--gold);
+  line-height: 1.1;
+  margin-bottom: 0.2rem;
+}
+
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 0.45rem;
+}
+
+.section-header p {
+  color: var(--muted);
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: clamp(0.88rem, 3.4vw, 0.95rem);
+}
+
+/* Centered ✦ with hairlines on either side */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 220px;
+  margin: 0.9rem auto 0;
+  color: var(--gold);
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+}
+
+/* Shared Framed Stationery Box (Venue & RSVP) */
+.stationery-box {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 22px;
+  padding: clamp(2.1rem, 6vw, 3.6rem) clamp(1.25rem, 5vw, 3rem);
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+/* Inner hairline frame, like printed stationery */
+.stationery-box::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 15px;
+  border: 1px solid var(--border-subtle);
+  pointer-events: none;
+}
+
+.stationery-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Phones: comfortable full-width buttons */
+@media (max-width: 560px) {
+  .btn-primary {
+    width: min(100%, 280px);
+    padding: 0.85rem 1.5rem;
+  }
+}
+
+/* Respect the system "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .invitation-content,
+  .reveal-section {
+    transition: none;
+  }
+}

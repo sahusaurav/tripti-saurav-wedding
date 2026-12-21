@@ -1,0 +1,51 @@
+# CI/CD for the invitation:
+#   • Every push and pull request runs the automated checks.
+#   • Publishing to GitHub Pages happens ONLY when started manually (Actions → Run workflow)
+#     on the default branch, so personal content is never published by accident.
+name: Check invitation and deploy to Pages
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+# Least privilege by default; the deploy job requests the extra Pages permissions it needs.
+permissions:
+  contents: read
+
+jobs:
+  # Runs `npm test` (Node built-in test runner; no npm install required).
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      # Static-site tests use only Node built-ins; Express is for local preview.
+      - run: npm test
+
+  # Uploads /public as the site and publishes it to GitHub Pages.
+  deploy:
+    # A push checks the site but never publishes personal content automatically.
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment

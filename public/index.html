@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<!--
+  Tripti & Saurav — wedding invitation.
+  This file only defines page structure. Guest-facing text is filled in from
+  js/content/invitation.js through data-copy attributes (see js/ui/render.js).
+  The <html> starts "locked" so the cover can't scroll until "Open!" is tapped.
+-->
+<html lang="en" class="locked">
+<head>
+  <!-- Mobile viewport; viewport-fit=cover lets the design use iPhone safe areas -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf6f0" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Tripti &amp; Saurav | Wedding Invitation</title>
+  <meta name="description" content="Join us in celebrating the wedding of Tripti &amp; Saurav | Jan 31 – Feb 2, 2027" />
+  <!-- Link-preview crawlers read this HTML before JavaScript runs. Set an absolute image URL after choosing a host. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tripti &amp; Saurav's Wedding Invitation" />
+  <meta property="og:description" content="Jan 31 – Feb 2, 2027 | Join us for Mehendi, Haldi, Sangeet, Baraat &amp; Phere, and Reception!" />
+  <meta property="og:image" content="./images/photo-01.jpg" />
+
+  <!-- Web fonts: Cormorant Garamond (headings), Great Vibes (script), Playfair Display (accents), Poppins (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@1,400;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets: tokens first, then shared base, then one file per page area -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/cover.css" />
+  <link rel="stylesheet" href="./css/sections.css" />
+  <link rel="stylesheet" href="./css/overlays.css" />
+  <link rel="stylesheet" href="./css/device-frame.css" />
+
+  <!-- Runs before first paint: wide screens get the phone-width frame instead of a stretched layout. -->
+  <script src="./js/core/device-frame.js"></script>
+</head>
+<body class="locked">
+
+  <!-- Background music; source is set by js/features/audio.js -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- LOCKED COVER / HERO -->
+  <header class="hero">
+    <!-- Decorative botanical line art in two opposite corners -->
+    <svg class="corner-accent top-left" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <path d="M-10 190 C 30 130, 80 70, 195 -8" />
+      <path d="M35 128 C 20 100, 32 76, 56 80 C 56 105, 48 122, 35 128 Z" />
+      <path d="M74 88 C 62 60, 76 38, 100 42 C 98 67, 88 83, 74 88 Z" />
+      <path d="M116 52 C 138 56, 152 44, 146 24 C 128 28, 118 40, 116 52 Z" />
+      <path d="M58 106 C 85 112, 104 100, 100 78 C 78 82, 66 94, 58 106 Z" />
+      <circle cx="156" cy="20" r="3" fill="currentColor" opacity="0.5" />
+      <circle cx="28" cy="148" r="2.5" fill="currentColor" opacity="0.5" />
+    </svg>
+
+    <svg class="corner-accent bottom-right" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <path d="M-10 190 C 30 130, 80 70, 195 -8" />
+      <path d="M35 128 C 20 100, 32 76, 56 80 C 56 105, 48 122, 35 128 Z" />
+      <path d="M74 88 C 62 60, 76 38, 100 42 C 98 67, 88 83, 74 88 Z" />
+      <path d="M116 52 C 138 56, 152 44, 146 24 C 128 28, 118 40, 116 52 Z" />
+      <path d="M58 106 C 85 112, 104 100, 100 78 C 78 82, 66 94, 58 106 Z" />
+      <circle cx="156" cy="20" r="3" fill="currentColor" opacity="0.5" />
+      <circle cx="28" cy="148" r="2.5" fill="currentColor" opacity="0.5" />
+    </svg>
+
+    <!-- Arched card: monogram, names, dates, countdown, venue, and "Open!" -->
+    <div class="hero-card">
+      <div class="monogram" aria-hidden="true" data-copy="cover.monogram"></div>
+      <p class="subtitle" data-copy="cover.welcome"></p>
+      <h1><span data-copy="cover.bride"></span> <span class="amp">&amp;</span> <span data-copy="cover.groom"></span></h1>
+      <p class="date-banner" data-copy="cover.date"></p>
+
+      <!-- Countdown digits are written by js/features/countdown.js -->
+      <div class="countdown">
+        <div class="time-box"><span class="num" id="days"></span><span class="label" data-copy="cover.days"></span></div>
+        <div class="time-box"><span class="num" id="hours"></span><span class="label" data-copy="cover.hours"></span></div>
+        <div class="time-box"><span class="num" id="minutes"></span><span class="label" data-copy="cover.minutes"></span></div>
+      </div>
+
+      <p class="venue-banner" id="venue-banner"></p>
+
+      <div class="hero-actions">
+        <button type="button" id="open-btn" class="btn-primary" aria-controls="avatar-intro" data-copy="cover.open"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ANIMATED WELCOME: revealed by "Open!"; "Explore Events" unlocks after the GIF plays -->
+  <section id="avatar-intro" class="avatar-intro" data-copy="intro.label" data-copy-attribute="aria-label" tabindex="-1" hidden>
+    <figure id="avatar-figure" class="avatar-figure">
+      <img id="avatar-gif" alt="" data-copy="intro.imageAlt" data-copy-attribute="alt" decoding="async" />
+    </figure>
+    <button type="button" id="explore-btn" class="btn-primary" aria-controls="invitation-content" data-copy="intro.explore" disabled></button>
+  </section>
+
+  <!-- MAIN INVITATION: hidden until "Explore Events" is tapped -->
+  <main id="invitation-content" class="invitation-content" hidden>
+
+    <!-- Festivities, gallery, and RSVP share the sticky running-couple backdrop -->
+    <div class="festivities">
+      <div class="festivities-bg-layer" aria-hidden="true"></div>
+
+      <!-- EVENT CHAPTER CARDS (rendered from js/content/invitation.js) -->
+      <section id="events" aria-labelledby="events-title" tabindex="-1">
+        <div class="events-content reveal-section" id="events-content">
+          <div class="section-header">
+            <p class="section-eyebrow" data-copy="festivities.eyebrow"></p>
+            <h2 id="events-title" data-copy="festivities.title"></h2>
+            <p data-copy="festivities.description"></p>
+            <div class="ornament-divider" aria-hidden="true">&#10022;</div>
+          </div>
+          <div class="event-chapters" id="events-timeline"></div>
+        </div>
+      </section>
+
+      <!-- PHOTO GALLERY (rendered from js/content/invitation.js) -->
+      <section id="gallery" class="reveal-section" aria-labelledby="gallery-title">
+        <div class="section-header">
+          <p class="section-eyebrow" data-copy="gallery.eyebrow"></p>
+          <h2 id="gallery-title" data-copy="gallery.title"></h2>
+          <p data-copy="gallery.description"></p>
+          <div class="ornament-divider" aria-hidden="true">&#10022;</div>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </section>
+
+      <!-- RSVP (populated from js/content/invitation.js) -->
+      <section id="rsvp" class="reveal-section">
+        <div class="stationery-box">
+          <div class="section-header section-header-tight">
+            <p class="section-eyebrow" data-copy="rsvp.eyebrow"></p>
+            <h2 data-copy="rsvp.title"></h2>
+            <p data-copy="rsvp.description"></p>
+            <div class="ornament-divider" aria-hidden="true">&#10022;</div>
+          </div>
+
+          <!-- Opens Google Forms in a new tab; the optional inline embed stays hidden by default -->
+          <a id="rsvp-link" target="_blank" rel="noopener" class="btn-primary"></a>
+          <iframe id="rsvp-embed" class="rsvp-embed" data-copy="rsvp.formTitle" data-copy-attribute="title" loading="lazy" hidden></iframe>
+        </div>
+      </section>
+    </div>
+
+    <!-- SINGLE VENUE (populated from js/content/invitation.js) -->
+    <section id="venue" class="reveal-section">
+      <div class="stationery-box">
+        <div class="section-header section-header-tight">
+          <p class="section-eyebrow" data-copy="venue.eyebrow"></p>
+          <h2 data-copy="venue.title"></h2>
+          <p data-copy="venue.description"></p>
+          <div class="ornament-divider" aria-hidden="true">&#10022;</div>
+        </div>
+
+        <!-- Map pin linking to the venue in Google Maps -->
+        <a id="venue-icon-link" class="venue-icon" target="_blank" rel="noopener" data-copy="venue.pinLabel" data-copy-attribute="aria-label">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </a>
+
+        <h3 class="venue-name" id="venue-name"></h3>
+        <p class="venue-address" id="venue-address"></p>
+      </div>
+    </section>
+
+    <!-- CLOSING INVITATION: final blessing request before the footer -->
+    <section id="closing-invitation" class="reveal-section" aria-labelledby="closing-invitation-title">
+      <div class="stationery-box">
+        <div class="section-header section-header-tight">
+          <h2 id="closing-invitation-title" data-copy="closing.title"></h2>
+          <p data-copy="closing.description"></p>
+          <div class="ornament-divider" aria-hidden="true">&#10022;</div>
+        </div>
+        <p data-copy="closing.signature"></p>
+      </div>
+    </section>
+
+    <!-- FOOTER: Maps link and sign-off -->
+    <footer>
+      <a id="venue-map-link" target="_blank" rel="noopener" class="footer-map-link" data-copy="venue.mapsLink"></a>
+      <p class="footer-names" data-copy="closing.names"></p>
+      <p data-copy="closing.footer"></p>
+    </footer>
+  </main>
+
+  <!-- Floating Music Control -->
+  <button type="button" id="music-toggle" class="music-toggle" hidden data-copy="music.label" data-copy-attribute="aria-label" aria-pressed="false">
+    <span class="music-dot"></span>
+    <span id="music-label"></span>
+  </button>
+
+  <!-- Photo Slideshow Lightbox -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" data-copy="gallery.slideshowLabel" data-copy-attribute="aria-label">
+    <button type="button" id="lightbox-close" class="lightbox-btn lightbox-close" data-copy="gallery.close" data-copy-attribute="aria-label">&times;</button>
+    <img id="lightbox-img" alt="" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+    <div class="lightbox-controls">
+      <button type="button" id="lightbox-prev" class="lightbox-btn" data-copy="gallery.previous" data-copy-attribute="aria-label">&#8249;</button>
+      <button type="button" id="lightbox-next" class="lightbox-btn" data-copy="gallery.next" data-copy-attribute="aria-label">&#8250;</button>
+    </div>
+  </div>
+
+  <!-- Scripts loaded in dependency order (defer preserves order & works over file://) -->
+  <script src="./js/content/invitation.js" defer></script>
+  <script src="./js/features/countdown.js" defer></script>
+  <script src="./js/features/audio.js" defer></script>
+  <script src="./js/features/lightbox.js" defer></script>
+  <script src="./js/ui/render.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</body>
+</html>
