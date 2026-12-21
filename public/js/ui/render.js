@@ -145,15 +145,20 @@ window.WeddingApp.renderEvents = function renderEvents(container, events, copy) 
     info.append(date, time, wear);
 
     const details = el('p', 'event-details', event.description);
+    if (event.location) {
+      // Keep the private venue beside the event description, beneath the poster.
+      details.appendChild(el('span', 'event-location', `${copy.venueLabel} ${event.location}`));
+    }
 
     if (hasPoster) {
       // The poster prints these details, so keep them only for assistive technology.
       title.classList.add('sr-only');
       info.classList.add('sr-only');
-      card.append(title, art, info, details);
     } else {
-      card.append(awning, chapter, title, art, info, details);
+      card.append(awning, chapter);
     }
+    card.append(title);
+    card.append(art, info, details);
     fragment.appendChild(card);
   });
 

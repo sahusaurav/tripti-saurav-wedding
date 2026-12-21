@@ -261,6 +261,14 @@
   color: var(--muted);
 }
 
+.event-location {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--ev-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
 /* Keep the complete event artwork visible and use the HTML details for screen readers. */
 .event-page.has-poster {
   overflow: hidden;
@@ -293,7 +301,7 @@
   border: 0;
 }
 
-/* Single Venue: map-pin button, venue name, and address */
+/* Main venue: map-pin button, venue name, and address */
 .venue-icon {
   width: 52px;
   height: 52px;

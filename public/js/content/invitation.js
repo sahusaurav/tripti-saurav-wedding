@@ -30,6 +30,7 @@ window.WEDDING_CONFIG = {
       days: 'Days',
       hours: 'Hours',
       minutes: 'Mins',
+      venueLabel: 'Main venue:',
       open: 'Open!'
     },
 
@@ -47,7 +48,8 @@ window.WEDDING_CONFIG = {
       description: 'The Sahu family warmly welcomes you to celebrate Tripti & Saurav. Please bless us with your gracious presence and make these festivities truly special.',
       /** Builds the "Chapter 01" label for cards without poster artwork. */
       chapterLabel: (number) => `Chapter ${number}`,
-      dressCodeLabel: 'What to wear'
+      dressCodeLabel: 'What to wear',
+      venueLabel: 'Venue:'
     },
 
     /** Photo gallery heading and slideshow controls. */
@@ -74,10 +76,10 @@ window.WEDDING_CONFIG = {
     /** Venue card and map links. */
     venue: {
       eyebrow: 'Where to Find Us',
-      title: 'The Venue',
-      description: 'All wedding events—from Mehendi to Reception—take place here.',
-      pinLabel: 'Open venue location in Google Maps',
-      mapsLink: 'Open Venue in Google Maps'
+      title: 'Main Wedding Venue',
+      description: 'Haldi, Sangeet, Baraat & Phere, and Reception take place at Anant Palace. Mehendi is at the bride’s home in Rajnandgaon.',
+      pinLabel: 'Open Anant Palace in Google Maps',
+      mapsLink: 'Open Anant Palace in Google Maps'
     },
 
     /** Closing invitation and footer. */
@@ -119,6 +121,7 @@ window.WEDDING_CONFIG = {
     {
       id: 'mehendi',
       title: 'Mehendi',
+      location: 'Bride’s home, Rajnandgaon',
       date: '2027-01-31',
       time: '6:00 PM onwards',
       dressCode: 'Shades of green',
@@ -168,7 +171,7 @@ window.WEDDING_CONFIG = {
     }
   ],
 
-  /** Single venue used by the cover banner, venue card, and footer map link. */
+  /** Main venue used by the cover banner, venue card, and footer map link. */
   venue: {
     name: 'Anant Palace',
     address: 'G.E Road, Rajnandgaon',

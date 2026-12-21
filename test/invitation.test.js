@@ -44,6 +44,39 @@ test('all guest-facing HTML bindings point to configured copy', () => {
   }
 });
 
+test('Mehendi venue is grouped with event details beneath the poster', () => {
+  const element = (tag) => ({
+    tag,
+    children: [],
+    classList: { add() {} },
+    setAttribute() {},
+    append(...children) { this.children.push(...children); },
+    appendChild(child) { this.append(child); }
+  });
+  const browser = vm.createContext({
+    window: {},
+    document: {
+      createElement: element,
+      createElementNS: (_, tag) => element(tag),
+      createDocumentFragment: () => element('fragment')
+    }
+  });
+  vm.runInContext(read('js/ui/render.js'), browser);
+  let cards;
+  browser.window.WeddingApp.renderEvents({
+    replaceChildren(fragment) { cards = fragment.children; }
+  }, config.events, config.copy.festivities);
+
+  const details = cards[0].children.find((child) => child.className === 'event-details');
+  const venue = details?.children.find((child) => child.className === 'event-location');
+  assert.equal(details?.tag, 'p');
+  assert.equal(venue?.tag, 'span');
+  assert.equal(venue.textContent, 'Venue: Bride’s home, Rajnandgaon');
+  assert.equal(venue.children.length, 0);
+  assert.equal(cards[0].children[cards[0].children.indexOf(details) - 1].className, 'event-info');
+  assert.ok(cards.slice(1).every((card) => card.children.every((child) => child.className !== 'event-details' || !child.children.some((nested) => nested.className === 'event-location'))));
+});
+
 // Catches broken paths, script syntax errors, and non-HTTPS external links before deploy.
 test('the static site ships the files referenced by its HTML, styles, and event data', () => {
   for (const [, url] of html.matchAll(/(?:src|href|content)="(\.\/[^"]+)"/g)) {

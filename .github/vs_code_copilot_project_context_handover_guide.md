@@ -36,7 +36,7 @@ The browser first runs [the device-frame script](../public/js/core/device-frame.
 2. **Animated welcome.** **Open!** unlocks scrolling, requests music playback, and scrolls to the GIF. **Explore Events** enables 4.5 seconds after the GIF loads, with a timeout or error path. Audio failure doesn't block the invite.
 3. **Festivities.** Exploring reveals the main page and starts the scroll observer. Reduced-motion preferences disable smooth scroll and reveal transitions.
 4. **Gallery and RSVP.** Guests can browse eight photos using buttons, arrow keys, or horizontal swipes. Opening the slideshow moves focus inside; closing restores focus to the original photo. The RSVP button opens Google Forms in a separate tab.
-5. **Venue and closing.** The venue pin and footer link open Google Maps. The closing invitation is the last section before the footer.
+5. **Venue and closing.** The venue pin and footer link open Anant Palace in Google Maps. The closing invitation is the last section before the footer.
 
 ## Design and content constraints
 
@@ -49,6 +49,8 @@ The browser first runs [the device-frame script](../public/js/core/device-frame.
 - Use lowercase file names and exact casing in references. Windows can hide mismatches that break on GitHub Pages. Original and superseded uploads stay local; use optimized assets in the site.
 
 ## Current schedule (IST)
+
+Mehendi takes place at the bride's home in Rajnandgaon; show that venue with the event details beneath its poster, without a street address or map link. All other events take place at Anant Palace.
 
 | Event | Date | Start | Dress code |
 | --- | --- | --- | --- |
