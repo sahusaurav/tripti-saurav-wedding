@@ -12,13 +12,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#faf6f0" />
   <meta name="format-detection" content="telephone=no" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Tripti &amp; Saurav | Wedding Invitation</title>
   <meta name="description" content="Join us in celebrating the wedding of Tripti &amp; Saurav | Jan 31 – Feb 2, 2027" />
   <!-- Link-preview crawlers read this HTML before JavaScript runs. Set an absolute image URL after choosing a host. -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Tripti &amp; Saurav's Wedding Invitation" />
   <meta property="og:description" content="Jan 31 – Feb 2, 2027 | Join us for Mehendi, Haldi, Sangeet, Baraat &amp; Phere, and Reception!" />
-  <meta property="og:image" content="./images/photo-01.jpg" />
+  <meta property="og:url" content="https://sahusaurav.github.io/tripti-saurav-wedding/" />
+  <meta property="og:image" content="https://sahusaurav.github.io/tripti-saurav-wedding/images/photo-01.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tripti &amp; Saurav | Wedding Invitation" />
+  <meta name="twitter:description" content="Jan 31 – Feb 2, 2027 | Join us to celebrate." />
+  <meta name="twitter:image" content="https://sahusaurav.github.io/tripti-saurav-wedding/images/photo-01.jpg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
 
   <!-- Web fonts: Cormorant Garamond (headings), Great Vibes (script), Playfair Display (accents), Poppins (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -72,7 +79,7 @@
       <p class="date-banner" data-copy="cover.date"></p>
 
       <!-- Countdown digits are written by js/features/countdown.js -->
-      <div class="countdown">
+      <div class="countdown" aria-live="polite" aria-atomic="true">
         <div class="time-box"><span class="num" id="days"></span><span class="label" data-copy="cover.days"></span></div>
         <div class="time-box"><span class="num" id="hours"></span><span class="label" data-copy="cover.hours"></span></div>
         <div class="time-box"><span class="num" id="minutes"></span><span class="label" data-copy="cover.minutes"></span></div>
@@ -89,7 +96,10 @@
   <!-- ANIMATED WELCOME: revealed by "Open!"; "Explore Events" unlocks after the GIF plays -->
   <section id="avatar-intro" class="avatar-intro" data-copy="intro.label" data-copy-attribute="aria-label" tabindex="-1" hidden>
     <figure id="avatar-figure" class="avatar-figure">
-      <img id="avatar-gif" alt="" data-copy="intro.imageAlt" data-copy-attribute="alt" decoding="async" />
+      <picture>
+        <source id="avatar-webp-source" type="image/webp" />
+        <img id="avatar-gif" alt="" data-copy="intro.imageAlt" data-copy-attribute="alt" decoding="async" />
+      </picture>
     </figure>
     <button type="button" id="explore-btn" class="btn-primary" aria-controls="invitation-content" data-copy="intro.explore" disabled></button>
   </section>
@@ -135,9 +145,71 @@
             <div class="ornament-divider" aria-hidden="true">&#10022;</div>
           </div>
 
-          <!-- Opens Google Forms in a new tab; the optional inline embed stays hidden by default -->
-          <a id="rsvp-link" target="_blank" rel="noopener" class="btn-primary"></a>
-          <iframe id="rsvp-embed" class="rsvp-embed" data-copy="rsvp.formTitle" data-copy-attribute="title" loading="lazy" hidden></iframe>
+          <form id="rsvp-form" class="rsvp-form" novalidate>
+            <label for="rsvp-name">Your full name</label>
+            <input id="rsvp-name" name="name" autocomplete="name" maxlength="100" required />
+            <label for="rsvp-contact">Email or phone</label>
+            <input id="rsvp-contact" name="contact" autocomplete="email" maxlength="120" required />
+            <label for="rsvp-side">Family</label>
+            <select id="rsvp-side" name="side">
+              <option value="MUTUAL">Both families</option>
+              <option value="BRIDE">Bride's family</option>
+              <option value="GROOM">Groom's family</option>
+            </select>
+            <label for="rsvp-status">Your response</label>
+            <select id="rsvp-status" name="status" required>
+              <option value="YES">Joyfully accepts</option>
+              <option value="TENTATIVE">Tentative</option>
+              <option value="NO">Regretfully declines</option>
+            </select>
+            <div id="tentative-field" hidden>
+              <label for="rsvp-confirm-by">Please confirm by</label>
+              <input id="rsvp-confirm-by" name="tentativeConfirmBy" type="date" />
+            </div>
+            <label for="rsvp-headcount">Number attending (including you)</label>
+            <input id="rsvp-headcount" name="headcount" type="number" min="1" max="10" value="1" required />
+            <label for="rsvp-plus-ones">Names of additional guests (one per line)</label>
+            <textarea id="rsvp-plus-ones" name="plusOneNames" rows="2" maxlength="900"></textarea>
+            <fieldset>
+              <legend>Celebrations you plan to attend</legend>
+              <label><input type="checkbox" name="events" value="mehendi" /> Mehendi</label>
+              <label><input type="checkbox" name="events" value="haldi" /> Haldi</label>
+              <label><input type="checkbox" name="events" value="sangeet" /> Sangeet</label>
+              <label><input type="checkbox" name="events" value="phere" /> Baraat &amp; Phere</label>
+              <label><input type="checkbox" name="events" value="reception" /> Reception</label>
+            </fieldset>
+            <label for="rsvp-travel">Travel mode</label>
+            <select id="rsvp-travel" name="travelMode">
+              <option value="">Not provided</option>
+              <option value="FLIGHT">Flight</option>
+              <option value="TRAIN">Train</option>
+              <option value="BUS">Bus</option>
+              <option value="CAR">Car</option>
+              <option value="LOCAL">Local</option>
+            </select>
+            <label for="rsvp-hub">Arrival hub</label>
+            <select id="rsvp-hub" name="travelHub">
+              <option value="">Not provided</option>
+              <option value="RPR">Raipur Airport (RPR)</option>
+              <option value="RJN">Rajnandgaon Station (RJN)</option>
+              <option value="OTHER">Other</option>
+            </select>
+            <label for="rsvp-arrival">Arrival date and time</label>
+            <input id="rsvp-arrival" name="arrivalAt" type="datetime-local" />
+            <label for="rsvp-carrier">Flight / train / bus details</label>
+            <input id="rsvp-carrier" name="carrierNumber" maxlength="80" />
+            <label for="rsvp-notes">Notes for the hosts</label>
+            <textarea id="rsvp-notes" name="notes" rows="3" maxlength="1000"></textarea>
+            <button type="submit" class="btn-primary" id="rsvp-submit">Send RSVP</button>
+            <p id="rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite"></p>
+            <div class="rsvp-lookup">
+              <label for="rsvp-lookup-code">Already replied? Enter your 32-character edit code</label>
+              <div>
+                <input id="rsvp-lookup-code" autocomplete="off" maxlength="32" />
+                <button type="button" class="btn-primary" id="rsvp-lookup">Find my RSVP</button>
+              </div>
+            </div>
+          </form>
         </div>
       </section>
     </div>
@@ -207,6 +279,7 @@
   <script src="./js/features/countdown.js" defer></script>
   <script src="./js/features/audio.js" defer></script>
   <script src="./js/features/lightbox.js" defer></script>
+  <script src="./js/features/rsvp.js" defer></script>
   <script src="./js/ui/render.js" defer></script>
   <script src="./js/main.js" defer></script>
 </body>

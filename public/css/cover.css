@@ -41,6 +41,10 @@ header.hero {
     linear-gradient(rgba(250, 246, 240, 0.35), rgba(242, 235, 224, 0.45)),
     url('../images/hero.jpg') center/cover no-repeat,
     radial-gradient(circle at 50% 20%, #fffdf9 0%, #f4ede1 65%, #ebe2d2 100%);
+  background:
+    linear-gradient(rgba(250, 246, 240, 0.35), rgba(242, 235, 224, 0.45)),
+    image-set(url('../images/hero.webp') type('image/webp'), url('../images/hero.jpg') type('image/jpeg')) center/cover no-repeat,
+    radial-gradient(circle at 50% 20%, #fffdf9 0%, #f4ede1 65%, #ebe2d2 100%);
   position: relative;
   overflow: hidden;
 }
@@ -70,6 +74,11 @@ body.locked header.hero::-webkit-scrollbar {
       linear-gradient(to bottom, rgba(244, 237, 225, 0) 67vw, #f4ede1 95vw),
       url('../images/hero.jpg') 50% 0 / 135vw auto no-repeat,
       #f4ede1;
+    background:
+      linear-gradient(rgba(250, 246, 240, 0.3), rgba(242, 235, 224, 0.4)),
+      linear-gradient(to bottom, rgba(244, 237, 225, 0) 67vw, #f4ede1 95vw),
+      image-set(url('../images/hero.webp') type('image/webp'), url('../images/hero.jpg') type('image/jpeg')) 50% 0 / 135vw auto no-repeat,
+      #f4ede1;
   }
 
   header.hero,
@@ -91,6 +100,11 @@ body.locked header.hero::-webkit-scrollbar {
       linear-gradient(rgba(250, 246, 240, 0.3), rgba(242, 235, 224, 0.4)),
       linear-gradient(to bottom, rgba(244, 237, 225, 0) calc(var(--hero-h) * 0.7), #f4ede1 calc(var(--hero-h) * 0.85)),
       url('../images/hero.jpg') 50% calc(var(--hero-h) * -0.15) / auto var(--hero-h) no-repeat,
+      #f4ede1;
+    background:
+      linear-gradient(rgba(250, 246, 240, 0.3), rgba(242, 235, 224, 0.4)),
+      linear-gradient(to bottom, rgba(244, 237, 225, 0) calc(var(--hero-h) * 0.7), #f4ede1 calc(var(--hero-h) * 0.85)),
+      image-set(url('../images/hero.webp') type('image/webp'), url('../images/hero.jpg') type('image/jpeg')) 50% calc(var(--hero-h) * -0.15) / auto var(--hero-h) no-repeat,
       #f4ede1;
   }
 
@@ -351,9 +365,13 @@ body.locked header.hero::-webkit-scrollbar {
   animation: gifFadeIn 0.5s ease both;
 }
 
+.avatar-figure picture,
 .avatar-figure img {
   display: block;
   width: 100%;
+}
+
+.avatar-figure img {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 16px;
@@ -373,6 +391,7 @@ body.locked header.hero::-webkit-scrollbar {
     width: min(100%, 920px);
   }
 
+  .avatar-figure picture,
   .avatar-figure img {
     aspect-ratio: 2 / 3;
     max-height: 70vh;

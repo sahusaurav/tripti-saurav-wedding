@@ -35,7 +35,7 @@ The browser first runs [the device-frame script](../public/js/core/device-frame.
 1. **Cover.** Scrolling is locked until **Open!**. The countdown shows days, hours, and minutes until noon IST on February 2, 2027.
 2. **Animated welcome.** **Open!** unlocks scrolling, requests music playback, and scrolls to the GIF. **Explore Events** enables 2.7 seconds after the GIF loads, with a timeout or error path. Audio failure doesn't block the invite.
 3. **Festivities.** Exploring reveals the main page and starts the scroll observer. Reduced-motion preferences disable smooth scroll and reveal transitions.
-4. **Gallery and RSVP.** Guests can browse eight photos using buttons, arrow keys, or horizontal swipes. Opening the slideshow moves focus inside; closing restores focus to the original photo. The RSVP button opens Google Forms in a separate tab.
+4. **Gallery and RSVP.** Guests can browse eight photos using buttons, arrow keys, or horizontal swipes. Opening the slideshow moves focus inside; closing restores focus to the original photo. RSVP details go to the same-origin Express API and SQLite database; guests receive an edit code.
 5. **Venue and closing.** The venue pin and footer link open Anant Palace in Google Maps. The closing invitation is the last section before the footer.
 
 ## Design and content constraints
@@ -71,4 +71,4 @@ Mehendi takes place at the bride's home in Rajnandgaon; show that venue with the
 | WhatsApp shows the wrong thumbnail | Check the absolute `og:image` URL and the crawler's cached preview. |
 | Desktop shows a stretched layout instead of the phone frame | Confirm `core/device-frame.js` loads in `<head>` without `defer` and `device-frame.css` is linked. |
 
-Before publishing, review media permissions and confirm the live RSVP form is appropriate for a public portfolio. No workflow deploys on push.
+Before publishing, review media permissions, configure the API host and persistent database storage, and protect the administrator token. GitHub Pages serves static assets only and cannot host the Express API. No workflow deploys on push.

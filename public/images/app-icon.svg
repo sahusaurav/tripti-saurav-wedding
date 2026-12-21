@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#faf6f0"/>
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#b89352" stroke-width="8"/>
+  <path d="M256 84c-50 47-50 95 0 137 50-42 50-90 0-137Zm0 207c-55-39-105-24-127 36 61 24 106 9 127-36Zm0 0c55-39 105-24 127 36-61 24-106 9-127-36Z" fill="none" stroke="#2f4538" stroke-width="8" stroke-linejoin="round"/>
+  <text x="256" y="387" text-anchor="middle" fill="#2f4538" font-family="Georgia,serif" font-size="82">T&amp;S</text>
+</svg>

@@ -48,7 +48,7 @@ window.WeddingApp.initLightbox = function initLightbox(cards, elements) {
     const img = card.querySelector('img');
     const caption = card.querySelector('.photo-caption');
 
-    imgEl.src = img.src;
+    imgEl.src = img.currentSrc || img.src;
     imgEl.alt = img.alt;
     captionEl.textContent = `${caption.textContent} (${currentIndex + 1} / ${cards.length})`;
     root.hidden = false;

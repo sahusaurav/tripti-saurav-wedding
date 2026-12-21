@@ -88,11 +88,20 @@ test('the static site ships the files referenced by its HTML, styles, and event 
       }
     }
   }
-  for (const asset of [config.audio.src, config.avatarGif.src, ...config.events.map((event) => event.image), ...config.photos.map((photo) => photo.src)]) {
+  for (const asset of [config.audio.src, config.avatarGif.src, config.avatarGif.webpSrc, ...config.events.flatMap((event) => [event.image, event.imageFallback]), ...config.photos.flatMap((photo) => [photo.src, photo.fallbackSrc])]) {
     assertAsset('index.html', asset);
   }
-  for (const url of [config.venue.mapsUrl, config.rsvp.formUrl]) {
+  for (const url of [config.venue.mapsUrl]) {
     assert.equal(new URL(url).protocol, 'https:');
+  }
+});
+
+test('offline manifest, icon, service worker, and admin assets are present and parse', () => {
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  for (const icon of manifest.icons) assertAsset('manifest.webmanifest', icon.src);
+  for (const file of ['sw.js', 'admin/index.html', 'admin/admin.css', 'admin/admin.js']) {
+    assert.ok(fs.statSync(path.join(site, file)).isFile(), `${file} should exist`);
+    if (file.endsWith('.js')) new vm.Script(read(file), { filename: file });
   }
 });
 

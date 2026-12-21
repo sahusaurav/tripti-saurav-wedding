@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#faf6f0" />
+  <title>Wedding RSVP Logistics</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body class="admin-page">
+  <main>
+    <header class="admin-header">
+      <p class="section-eyebrow">Hosts' view</p>
+      <h1>Wedding RSVP Logistics</h1>
+      <p>Guest and travel details are private. Sign in with the server-provided admin token.</p>
+    </header>
+    <section class="admin-auth" aria-labelledby="access-heading">
+      <h2 id="access-heading">Admin access</h2>
+      <label for="admin-token">Admin API token</label>
+      <div class="auth-row">
+        <input id="admin-token" type="password" autocomplete="current-password" />
+        <button id="admin-load" class="btn-primary" type="button">Load dashboard</button>
+      </div>
+      <p id="admin-feedback" role="status" aria-live="polite"></p>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="metrics" id="metrics" aria-live="polite"></div>
+      <div class="filters">
+        <label>Search <input id="filter-search" type="search" /></label>
+        <label>Status
+          <select id="filter-status"><option value="">All</option><option>YES</option><option>TENTATIVE</option><option>NO</option></select>
+        </label>
+        <label>Event
+          <select id="filter-event">
+            <option value="">All</option><option value="mehendi">Mehendi</option><option value="haldi">Haldi</option>
+            <option value="sangeet">Sangeet</option><option value="phere">Phere</option><option value="reception">Reception</option>
+          </select>
+        </label>
+        <label>Travel
+          <select id="filter-travel"><option value="">All</option><option>FLIGHT</option><option>TRAIN</option><option>BUS</option><option>CAR</option><option>LOCAL</option></select>
+        </label>
+        <label>Arrival hub
+          <select id="filter-hub"><option value="">All</option><option value="RPR">Raipur Airport</option><option value="RJN">Rajnandgaon Station</option><option value="OTHER">Other</option></select>
+        </label>
+        <button type="button" class="btn-primary" id="export-csv">Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Guest</th><th scope="col">Response</th><th scope="col">Headcount</th><th scope="col">Events</th><th scope="col">Travel</th><th scope="col">Arrival</th><th scope="col">Confirm by</th></tr></thead>
+          <tbody id="guest-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="../js/content/invitation.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

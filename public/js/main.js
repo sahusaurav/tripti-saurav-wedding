@@ -26,6 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch((error) => console.error('Offline support could not be enabled:', error));
+  }
+
   // 1. Prepare content before enabling the cover controls.
   app.renderCopy(document, config.copy);
   app.renderEvents(document.getElementById('events-timeline'), config.events, config.copy.festivities);
@@ -40,9 +44,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const photoCards = app.renderGallery(document.getElementById('gallery-grid'), config.photos, config.copy.gallery);
 
-  app.renderRsvp(config.rsvp, {
-    linkEl: document.getElementById('rsvp-link'),
-    embedEl: document.getElementById('rsvp-embed')
+  app.initRsvp(document.getElementById('rsvp-form'), {
+    feedback: document.getElementById('rsvp-feedback'),
+    status: document.getElementById('rsvp-status'),
+    tentativeField: document.getElementById('tentative-field'),
+    confirmBy: document.getElementById('rsvp-confirm-by'),
+    lookupCode: document.getElementById('rsvp-lookup-code'),
+    lookupButton: document.getElementById('rsvp-lookup')
   });
 
   // 2. Initialize interactive modules
@@ -71,6 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const avatarIntro = document.getElementById('avatar-intro');
   const avatarFigure = document.getElementById('avatar-figure');
   const avatarGif = document.getElementById('avatar-gif');
+  const avatarWebpSource = document.getElementById('avatar-webp-source');
   const openBtn = document.getElementById('open-btn');
   const exploreBtn = document.getElementById('explore-btn');
   const invitationContent = document.getElementById('invitation-content');
@@ -78,17 +87,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const eventsContent = document.getElementById('events-content');
   const musicToggle = document.getElementById('music-toggle');
 
-  const { src: gifSrc, exploreDelayMs } = config.avatarGif;
+  const { src: gifSrc, webpSrc, exploreDelayMs } = config.avatarGif;
 
   /** Extra time allowed for a slow GIF download before "Explore Events" unlocks anyway. */
   const GIF_LOAD_GRACE_MS = 4000;
 
   let enableTimer = null;
   let fallbackTimer = null;
-
-  // Preload into browser cache so the GIF renders quickly when "Open!" is tapped
-  const preloadGif = new Image();
-  preloadGif.src = gifSrc;
 
   /** Unlocks "Explore Events" and cancels any pending timers. */
   function enableExplore() {
@@ -145,16 +150,23 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.remove('locked');
 
       avatarGif.addEventListener('load', scheduleEnableExplore, { once: true });
-      // If the GIF fails, hide its frame and let guests continue straight away.
+      let usingWebpAvatar = Boolean(webpSrc);
       avatarGif.addEventListener('error', () => {
+        if (usingWebpAvatar) {
+          usingWebpAvatar = false;
+          avatarWebpSource.removeAttribute('srcset');
+          avatarGif.src = gifSrc;
+          return;
+        }
         avatarFigure.hidden = true;
         enableExplore();
-      }, { once: true });
+      });
 
-      // Cap the wait even if the GIF stalls on a slow connection.
+      // Cap the wait even if the animated artwork stalls on a slow connection.
       fallbackTimer = setTimeout(enableExplore, exploreDelayMs + GIF_LOAD_GRACE_MS);
+      if (webpSrc) avatarWebpSource.srcset = webpSrc;
       avatarGif.src = gifSrc;
-      // A cached GIF may already be complete, in which case no load event fires.
+      // A cached image may already be complete, in which case no load event fires.
       if (avatarGif.complete && avatarGif.naturalWidth > 0) {
         scheduleEnableExplore();
       }
