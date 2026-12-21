@@ -24,7 +24,7 @@ A mobile-first, interactive wedding invitation built from scratch with **plain H
 ```text
 Cover (locked, countdown) ──Open!──▶ Animated welcome (music starts)
                                        │
-                               Explore Events (after 4.5 s)
+                               Explore Events (after 2.7 s)
                                        ▼
    Festivities (5 posters) → Meet the Bride & Groom (gallery) → RSVP → Venue → Closing invitation
 ```

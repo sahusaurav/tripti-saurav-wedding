@@ -108,7 +108,7 @@ window.WEDDING_CONFIG = {
   /** Animated welcome GIF and how long guests watch it before exploring. */
   avatarGif: {
     src: './images/couple-avatar.gif',
-    exploreDelayMs: 4500 // 4.5s after the GIF loads before enabling "Explore Events"
+    exploreDelayMs: 2700 // 2.7s after the GIF loads before enabling "Explore Events"
   },
 
   /**

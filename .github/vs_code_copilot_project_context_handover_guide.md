@@ -33,7 +33,7 @@ The browser first runs [the device-frame script](../public/js/core/device-frame.
 
 0. **Always mobile.** On viewports wider than 600px, the top-level page becomes a host: it hides its own content and shows the same URL in a 430px-wide `<iframe>` (`--device-frame-width`). The framed copy detects it is embedded and runs normally, so phone media queries and units apply. Phones render directly with no frame.
 1. **Cover.** Scrolling is locked until **Open!**. The countdown shows days, hours, and minutes until noon IST on February 2, 2027.
-2. **Animated welcome.** **Open!** unlocks scrolling, requests music playback, and scrolls to the GIF. **Explore Events** enables 4.5 seconds after the GIF loads, with a timeout or error path. Audio failure doesn't block the invite.
+2. **Animated welcome.** **Open!** unlocks scrolling, requests music playback, and scrolls to the GIF. **Explore Events** enables 2.7 seconds after the GIF loads, with a timeout or error path. Audio failure doesn't block the invite.
 3. **Festivities.** Exploring reveals the main page and starts the scroll observer. Reduced-motion preferences disable smooth scroll and reveal transitions.
 4. **Gallery and RSVP.** Guests can browse eight photos using buttons, arrow keys, or horizontal swipes. Opening the slideshow moves focus inside; closing restores focus to the original photo. The RSVP button opens Google Forms in a separate tab.
 5. **Venue and closing.** The venue pin and footer link open Anant Palace in Google Maps. The closing invitation is the last section before the footer.
